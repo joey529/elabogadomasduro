@@ -137,6 +137,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 
 .conf-ctas{display:grid;gap:10px}
 .conf-ctas .btn-outline{color:var(--navy)}
 .conf-mail{display:inline-block;margin-top:14px;font-weight:800;color:var(--navy);padding:10px 0}
+.conf-mail-primary{margin-top:14px}
 
 /* How it works */
 .how{list-style:none;margin:0;padding:0;display:grid;gap:16px;counter-reset:how}
@@ -146,16 +147,6 @@ input:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 
 .how-step h3{font-size:21px}
 .how-step p{color:var(--soft);margin:0}
 
-/* Results */
-.results-big{text-align:center;margin:-8px auto 26px;max-width:720px}
-.results-big .amount{display:block;font-size:clamp(25px,6vw,38px);font-weight:900;color:var(--gold);line-height:1.15}
-.results-big .attr{display:block;margin-top:6px;color:var(--soft);font-weight:700}
-.results{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media (max-width:599px){.results .result:nth-child(5):last-child{grid-column:1/-1}}
-.result{background:var(--navy);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:var(--radius);padding:18px 14px;text-align:center;display:flex;flex-direction:column;gap:4px}
-.result-amt{font-size:clamp(26px,7vw,34px);font-weight:900;color:var(--white);line-height:1.1}
-.result-type{font-weight:800;color:var(--gold-hi)}
-.result-tag{font-size:14px;font-weight:800;color:var(--soft);text-transform:uppercase;letter-spacing:.08em}
 .disclaimer{margin:20px auto 0;max-width:720px;text-align:center;background:var(--white);color:var(--ink);font-weight:800;font-size:17px;border-radius:10px;padding:14px 16px}
 
 /* Partner */
@@ -232,12 +223,10 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   .hero .btn{min-height:52px;padding:6px 6px;font-size:15px;gap:6px;line-height:1.15}
   .hero .btn .ico{width:18px;height:18px}
   .hero .btn .nowrap{display:block;font-size:14.5px}
-  .hero .partner-box{font-size:14px;line-height:1.35;padding:9px 12px}
+  .hero .partner-box{font-size:12px;line-height:1.28;padding:7px 10px} /* longer association/fee disclosure: keep it in the first screen */
+  .hero-media img{max-height:280px}
 }
 @media (min-width:600px){
-  .results{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .results .result{grid-column:span 2}
-  .results .result:nth-child(n+4){grid-column:span 3}
   .cta-stack.two{grid-template-columns:1fr 1fr}
   .cta-stack.two .full{grid-column:1/-1}
   .form-card{padding:32px 32px 28px}
@@ -257,8 +246,6 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   .section{padding:80px 0}
   .partner{grid-template-columns:1fr 1fr;padding:40px;align-items:start}
   .partner h2{margin-bottom:0}
-  .results{grid-template-columns:repeat(5,minmax(0,1fr))}
-  .results .result,.results .result:nth-child(n+4){grid-column:auto}
   .types{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 </style>
@@ -300,7 +287,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
       <a class="btn btn-outline js-text" data-loc="hero" href="sms:+17756788140?body=Hola%2C%20quiero%20una%20consulta%20gratis%20sobre%20mi%20accidente."><svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 3h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4V5a2 2 0 0 1 2-2z"/></svg><span>Mandar texto <span class="js-text-display nowrap">(775) 678-8140</span></span></a>
       <a class="btn btn-white full js-form-link" href="#consulta">Empezar mi consulta gratis <svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12h13M13 6l6 6-6 6"/></svg></a>
     </div>
-    <p class="partner-box">Para casos de lesiones personales, Joey Gilbert Law se ha asociado con Jamie Cogburn de Cogburn Davidson Injury Lawyers (CD Injury).</p>
+    <p class="partner-box">Para casos de lesiones personales, Joey Gilbert Law trabaja en asociación con Jamie Cogburn, Esq., de Cogburn Davidson Injury Lawyers (CD Injury), un bufete independiente. Si los honorarios de abogados se dividen entre los bufetes, se le informará por escrito qué parte recibirá cada abogado y se le pedirá su consentimiento por escrito. Cualquier división de honorarios no aumentará el total de sus honorarios.</p>
   </div>
 </section>
 
@@ -403,7 +390,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
             <div class="field">
               <label class="consent" for="consent">
                 <input type="checkbox" id="consent" name="consent" required aria-required="true" aria-describedby="err-consent">
-                <span>Acepto que Joey Gilbert Law y su socio CD Injury me contacten por llamada o texto sobre mi consulta. Pueden aplicar tarifas de mensajes y datos.</span>
+                <span>Acepto que Joey Gilbert Law y CD Injury me contacten por llamada o texto sobre mi consulta. Pueden aplicar tarifas de mensajes y datos.</span>
               </label>
               <p class="err" id="err-consent" aria-live="assertive"></p>
             </div>
@@ -445,36 +432,20 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   </div>
 </section>
 
-<section class="section" aria-labelledby="results-title">
-  <div class="container">
-    <h2 id="results-title">Resultados de nuestro socio CD Injury</h2>
-    <p class="results-big"><span class="amount">Más de $250 millones recuperados en dos décadas</span><span class="attr">Cogburn Davidson Injury Lawyers (CD Injury)</span></p>
-    <ul class="results">
-<li class="result"><span class="result-amt">$6.823M</span><span class="result-type">Accidente de carro</span><span class="result-tag">Recuperado</span></li>
-<li class="result"><span class="result-amt">$3.65M</span><span class="result-type">Accidente de carro</span><span class="result-tag">Recuperado</span></li>
-<li class="result"><span class="result-amt">$2.375M</span><span class="result-type">Accidente de camión</span><span class="result-tag">Recuperado</span></li>
-<li class="result"><span class="result-amt">$11.695M</span><span class="result-type">Seguridad negligente</span><span class="result-tag">Recuperado</span></li>
-<li class="result"><span class="result-amt">$11.101M</span><span class="result-type">Abuso de ancianos</span><span class="result-tag">Recuperado</span></li>
-    </ul>
-    <p class="disclaimer">Los resultados anteriores no garantizan un resultado similar.</p>
-  </div>
-</section>
-
 <section class="section section-alt" aria-labelledby="partner-title">
   <div class="container">
     <div class="partner">
       <div>
-        <p class="eyebrow">Nuestro socio en lesiones personales</p>
+        <p class="eyebrow">Nuestro abogado colaborador en lesiones personales</p>
         <h2 id="partner-title">Jamie Cogburn, Cogburn Davidson Injury Lawyers (CD Injury)</h2>
       </div>
       <div>
         <ul class="checks">
 <li><svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>Egresado de Reno High School y de la Universidad de Nevada, Reno (UNR)</span></li>
 <li><svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>Presidente de la Nevada Justice Association (NJA) en 2023</span></li>
-<li><svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>Especialista certificado en casos de lesiones personales en Nevada (Certified Nevada Personal Injury Specialist)</span></li>
 <li><svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>Calificación AV (AV-rated)</span></li>
         </ul>
-        <p class="partner-with">Jamie Cogburn se asocia con Joey Gilbert, ex campeón profesional de boxeo y abogado de Nevada.</p>
+        <p class="partner-with">Jamie Cogburn trabaja en asociación con Joey Gilbert, ex campeón profesional de boxeo y abogado de Nevada.</p>
       </div>
     </div>
   </div>
@@ -499,7 +470,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
     <h2 id="faq-title">Preguntas frecuentes</h2>
 <details class="faq-item"><summary>¿La consulta es gratis?</summary><p>Sí. La consulta es gratis y sin compromiso. Puede llamarnos o mandarnos un texto a cualquier hora.</p></details>
 <details class="faq-item"><summary>¿Hablan español?</summary><p>Sí, hablamos español. Nuestro equipo le atiende en español y le explica cada paso con claridad.</p></details>
-<details class="faq-item"><summary>¿Quién lleva mi caso de lesiones?</summary><p>Para casos de lesiones personales, Joey Gilbert Law se ha asociado con Jamie Cogburn de Cogburn Davidson Injury Lawyers (CD Injury). Nuestro equipo recibe su información y coordina con CD Injury la revisión de su caso. Los asuntos penales y otros casos que no involucran lesiones se quedan con Joey Gilbert Law.</p></details>
+<details class="faq-item"><summary>¿Quién lleva mi caso de lesiones?</summary><p>Para casos de lesiones personales, Joey Gilbert Law trabaja en asociación con Jamie Cogburn, Esq., de Cogburn Davidson Injury Lawyers (CD Injury), un bufete independiente. Nuestro equipo recibe su información y coordina con CD Injury la revisión de su caso. Si los honorarios de abogados se dividen entre los bufetes, se le informará por escrito qué parte recibirá cada abogado y se le pedirá su consentimiento por escrito, y cualquier división no aumentará el total de sus honorarios. Los asuntos penales y otros casos que no involucran lesiones se quedan con Joey Gilbert Law.</p></details>
 <details class="faq-item"><summary>¿Qué hago después de un accidente?</summary><p>Si alguien está herido, llame al 911. Busque atención médica aunque se sienta bien. Si puede, tome fotos del lugar, de los vehículos y de sus lesiones, y anote los datos del otro conductor y de los testigos. Antes de firmar papeles o dar una declaración grabada a la aseguradora del otro conductor, hable con un abogado. Luego llámenos o mándenos un texto.</p></details>
   </div>
 </section>
@@ -519,10 +490,9 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <footer class="footer">
   <div class="container">
     <img src="assets/logo.svg" width="754" height="352" alt="Joey Gilbert Law" loading="lazy">
-    <p>Joey Gilbert, Abogado de Nevada · 405 Marsh Ave, Reno, NV 89509</p>
+    <p>Abogado de Nevada responsable de este sitio web: Joseph S. Gilbert, Esq., Joey Gilbert Law, 405 Marsh Ave, Reno, NV 89509.</p>
     <p>El Abogado Más Duro es una marca de Joey Gilbert Law.</p>
     <p class="foot-contacts"><span>Teléfono <a class="js-call" data-loc="footer" href="tel:+17752847700"><span class="js-call-display">775-284-7700</span></a></span><span aria-hidden="true">·</span><span>Texto <a class="js-text" data-loc="footer" href="sms:+17756788140?body=Hola%2C%20quiero%20una%20consulta%20gratis%20sobre%20mi%20accidente."><span class="js-text-display">(775) 678-8140</span></a></span></p>
-    <p class="foot-disclaimer">Los resultados anteriores no garantizan un resultado similar.</p>
   </div>
 </footer>
 
@@ -564,7 +534,7 @@ window.JGL_FUNNEL_CONFIG = {
   "errEmail": "Revise su correo electrónico o déjelo en blanco.",
   "errConsent": "Necesitamos su permiso para comunicarnos con usted.",
   "errSummary": "Revise los campos marcados.",
-  "confPI": "Gracias. Recibimos su información. Para casos de lesiones personales, Joey Gilbert Law se ha asociado con Jamie Cogburn de Cogburn Davidson Injury Lawyers (CD Injury). Un miembro de nuestro equipo se comunicará pronto con usted.",
+  "confPI": "Gracias. Recibimos su información. Para casos de lesiones personales, Joey Gilbert Law trabaja en asociación con Jamie Cogburn, Esq., de Cogburn Davidson Injury Lawyers (CD Injury). Un miembro de nuestro equipo se comunicará pronto con usted.",
   "confOther": "Gracias. Recibimos su información. Un miembro del equipo de Joey Gilbert Law se comunicará pronto con usted.",
   "mailLabel": "Enviar mis datos por correo electrónico también",
   "mailSubject": "Nueva consulta",
@@ -580,7 +550,11 @@ window.JGL_FUNNEL_CONFIG = {
   "confTitle": "Recibimos su consulta",
   "pendingTitle": "Enviando su consulta...",
   "pendingMsg": "Un momento, por favor. No cierre esta página.",
-  "confPartner": "Para casos de lesiones personales, Joey Gilbert Law se ha asociado con Jamie Cogburn de Cogburn Davidson Injury Lawyers (CD Injury)."
+  "confPartner": "Para casos de lesiones personales, Joey Gilbert Law trabaja en asociación con Jamie Cogburn, Esq., de Cogburn Davidson Injury Lawyers (CD Injury).",
+  "noSendTitle": "Un último paso: envíenos su información",
+  "noSendMsg": "Su información todavía no ha llegado a nuestro equipo. Toque el botón de correo electrónico abajo y presione Enviar, o llame al {call} o mande un texto al {text} ahora, para que podamos empezar su consulta gratis.",
+  "noSendAnnounce": "Un último paso: envíenos su información.",
+  "noSendMailLabel": "Enviar mi información por correo ahora"
 };
   // Hashes (djb2) of retired numbers that may never be used as tracking overrides.
   var BLOCKED = [1861530366, 2197645890];
@@ -1061,13 +1035,10 @@ window.JGL_FUNNEL_CONFIG = {
     else { partner.textContent = ''; partner.hidden = true; }
   }
 
-  function showDeliveryFail(p) {
-    if (shownSubmission !== p.submitted_at) { return; } // a newer submission is on screen
-    var h = $('#confTitle'), el = $('#confMsg');
-    h.textContent = T.failTitle;
-    // Build with text nodes; keep each phone number on one line.
+  // Fill a message template, inserting the effective (override-aware) numbers as no-wrap spans.
+  function fillPhones(el, tmpl) {
     el.textContent = '';
-    T.failMsg.split(/(\{call\}|\{text\})/).forEach(function (part) {
+    tmpl.split(/(\{call\}|\{text\})/).forEach(function (part) {
       if (part === '{call}' || part === '{text}') {
         var sp = document.createElement('span');
         sp.className = 'nowrap';
@@ -1075,6 +1046,14 @@ window.JGL_FUNNEL_CONFIG = {
         el.appendChild(sp);
       } else if (part) { el.appendChild(document.createTextNode(part)); }
     });
+  }
+
+  function showDeliveryFail(p) {
+    if (shownSubmission !== p.submitted_at) { return; } // a newer submission is on screen
+    var h = $('#confTitle'), el = $('#confMsg');
+    h.textContent = T.failTitle;
+    // Build with text nodes; keep each phone number on one line.
+    fillPhones(el, T.failMsg);
     el.classList.add('conf-fail');
     setPartner(p, true);
     announce(T.failTitle + '. ' + el.textContent);
@@ -1153,9 +1132,10 @@ window.JGL_FUNNEL_CONFIG = {
       msg.textContent = T.pendingMsg;
       setPartner(p, true);
     } else {
-      $('#confTitle').textContent = T.confTitle;
-      msg.textContent = p.practice_type === 'PI' ? T.confPI : T.confOther;
-      $('#confPartner').hidden = true;
+      // Prototype/no-delivery mode: nothing reaches the firm, so ask the visitor to send it.
+      $('#confTitle').textContent = T.noSendTitle;
+      fillPhones(msg, T.noSendMsg);
+      setPartner(p, true);
     }
     $('#confRef').textContent = p.referral_id;
     if (CFG.emailFallback) {
@@ -1176,12 +1156,13 @@ window.JGL_FUNNEL_CONFIG = {
       mail.setAttribute('href', 'mailto:' + encodeURIComponent(CFG.emailFallback) +
         '?subject=' + encodeURIComponent(T.mailSubject + ' ' + p.referral_id) +
         '&body=' + encodeURIComponent(lines.join('\n')));
-      mail.textContent = T.mailLabel;
+      mail.textContent = hasEndpoints ? T.mailLabel : T.noSendMailLabel;
+      mail.className = hasEndpoints ? 'conf-mail' : 'btn btn-gold conf-mail-primary';
       mail.hidden = false;
     }
     applyNumbers();
     conf.hidden = false;
-    announce(hasEndpoints ? T.pendingTitle : T.submitted);
+    announce(hasEndpoints ? T.pendingTitle : T.noSendAnnounce);
     scrollToEl(card);
     var h = $('#confTitle');
     try { h.focus({ preventScroll: true }); } catch (e) { h.focus(); }
